@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | The Grand Prajapat</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+        @media (max-width: 768px) {
+            .contact-grid { grid-template-columns: 1fr; }
+        }
+        .contact-info {
+            background: var(--bg-secondary);
+            padding: 40px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="logo">The Grand Prajapat</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="rooms.html">Rooms</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+                <li><a href="booking.html" class="btn btn-primary">Book Now</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero" style="height: 60vh; background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;">
+        <div class="container">
+            <div class="hero-content">
+                <h1 style="font-size: 48px;">Get in Touch</h1>
+                <p>We are here to assist you.</p>
+            </div>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="container contact-grid">
+            <div class="contact-form">
+                <h2 style="color: var(--accent-color); margin-bottom: 30px;">Send us a message</h2>
+                <form onsubmit="event.preventDefault(); alert('Message sent successfully!');">
+                    <div class="form-group">
+                        <label style="display:block; margin-bottom:8px; color: var(--text-secondary);">Name</label>
+                        <input type="text" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label style="display:block; margin-bottom:8px; color: var(--text-secondary);">Email</label>
+                        <input type="email" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label style="display:block; margin-bottom:8px; color: var(--text-secondary);">Message</label>
+                        <textarea class="form-control" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+            <div class="contact-info">
+                <h2 style="color: var(--accent-color); margin-bottom: 30px;">Contact Information</h2>
+                <div style="margin-bottom: 20px;">
+                    <h4 style="color: #fff; margin-bottom: 5px;">Address</h4>
+                    <p style="color: var(--text-secondary);">B-12, Rajpath Road, Jaipur, Rajasthan 302015, India</p>
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <h4 style="color: #fff; margin-bottom: 5px;">Phone</h4>
+                    <p style="color: var(--text-secondary);">+91 141 234 5678</p>
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <h4 style="color: #fff; margin-bottom: 5px;">Email</h4>
+                    <p style="color: var(--text-secondary);">info@prajapatihotels.com</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 The Grand Prajapat Management. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
+

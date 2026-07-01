@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Check-In | The Grand Prajapat</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .checkin-container {
+            max-width: 500px;
+            margin: 120px auto 50px;
+            background: var(--bg-secondary);
+            padding: 40px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="google_translate_element" style="position: absolute; top: 10px; right: 20px; z-index: 1001;"></div>
+
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="logo">The Grand Prajapat</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="rooms.html">Rooms</a></li>
+                <li><a href="menu.html">Restaurant</a></li>
+                <li><a href="checkin.html" class="active">Check-In</a></li>
+                <li><a href="booking.html" class="btn btn-primary">Book Now</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="checkin-container">
+            <h2 style="color: var(--accent-color); margin-bottom: 20px;">Digital Check-In / Check-Out</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 30px;">Enter your Booking ID to manage your stay.</p>
+            
+            <form id="checkinForm">
+                <div class="form-group">
+                    <input type="number" id="booking_id" class="form-control" required placeholder="Enter Booking ID (e.g., 1)">
+                </div>
+                <div class="form-group">
+                    <select id="action" class="form-control" required>
+                        <option value="Checked-In">Check-In Now</option>
+                        <option value="Checked-Out">Check-Out Now</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 16px;">Confirm Action</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast" class="toast">Action successful!</div>
+
+    <footer class="footer" style="position: fixed; bottom: 0; width: 100%;">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 The Grand Prajapat. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        document.getElementById('checkinForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const bookingId = document.getElementById('booking_id').value;
+            const actionStatus = document.getElementById('action').value;
+            
+            try {
+                const response = await fetch(`http://localhost:5000/api/bookings/${bookingId}/status`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ status: actionStatus })
+                });
+
+                const result = await response.json();
+                if (response.ok) {
+                    showToast(`Successfully ${actionStatus}! Welcome.`);
+                } else {
+                    showToast(result.error || 'Failed to update status.', true);
+                }
+            } catch (error) {
+                console.error(error);
+                showToast('Network error.', true);
+            }
+        });
+    </script>
+    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+    <script>function googleTranslateElementInit() { new google.translate.TranslateElement({pageLanguage: 'en', layout: google.translate.TranslateElement.InlineLayout.SIMPLE}, 'google_translate_element'); }</script>
+</body>
+</html>
+

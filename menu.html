@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Cuisine Restaurant | The Grand Prajapat</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- QR Code Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .menu-category {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        .menu-category:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-color);
+        }
+        .menu-category img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border: 3px solid var(--accent-color);
+        }
+        .ai-recommender {
+            background: linear-gradient(45deg, #1a1a1a, #2a2a2a);
+            border-left: 4px solid var(--accent-color);
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .qr-container {
+            text-align: center;
+            padding: 40px;
+            background: #fff;
+            color: #000;
+            border-radius: 8px;
+            max-width: 300px;
+            margin: 50px auto;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Google Translate Widget -->
+    <div id="google_translate_element" style="position: absolute; top: 10px; right: 20px; z-index: 1001;"></div>
+
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="logo">The Grand Prajapat</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="rooms.html">Rooms</a></li>
+                <li><a href="menu.html" class="active">Restaurant</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="booking.html" class="btn btn-primary">Book Now</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero" style="height: 50vh; background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1514933651103-005eec06c04b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;">
+        <div class="container">
+            <div class="hero-content">
+                <h1 style="font-size: 48px;">Multi-Cuisine Restaurant</h1>
+                <p>A global culinary journey awaits you.</p>
+            </div>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            
+            <!-- AI Recommender -->
+            <div class="ai-recommender">
+                <div>
+                    <h2 style="color: var(--accent-color); margin-bottom: 10px;">🤖 AI Food Recommendations</h2>
+                    <p style="color: var(--text-secondary);" id="ai-suggestion">Analyzing the best dishes for you right now...</p>
+                </div>
+                <button class="btn btn-primary" onclick="generateRecommendation()">Get New Suggestion</button>
+            </div>
+
+            <!-- Categories -->
+            <h2 style="text-align: center; color: var(--text-primary);">Explore Our Menus</h2>
+            <div class="menu-grid">
+                <div class="menu-category">
+                    <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Indian Food">
+                    <h3>Authentic Indian</h3>
+                </div>
+                <div class="menu-category">
+                    <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Punjabi Food">
+                    <h3>Rich Punjabi</h3>
+                </div>
+                <div class="menu-category">
+                    <img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Chinese Food">
+                    <h3>Exotic Chinese</h3>
+                </div>
+                <div class="menu-category">
+                    <img src="https://images.unsplash.com/photo-1559314809-0d155014e29e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Thai Food">
+                    <h3>Spicy Thai</h3>
+                </div>
+                <div class="menu-category">
+                    <img src="https://images.unsplash.com/photo-1604068549290-dea0e4a30536?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Italian Food">
+                    <h3>Classic Italian</h3>
+                </div>
+                <div class="menu-category">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Fast Food">
+                    <h3>Fast Food</h3>
+                </div>
+                <div class="menu-category">
+                    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Healthy Food">
+                    <h3>Healthy Food</h3>
+                </div>
+                <div class="menu-category">
+                    <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Desserts">
+                    <h3>Desserts & Bakery</h3>
+                </div>
+                <div class="menu-category">
+                    <img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Cafe">
+                    <h3>Café & Beverages</h3>
+                </div>
+            </div>
+
+            <!-- 360 Virtual Tour Section (Restaurant) -->
+            <div style="margin-top: 60px;">
+                <h2 style="text-align: center; color: var(--accent-color); margin-bottom: 30px;">Restaurant 360° View</h2>
+                <div style="border-radius: 8px; overflow: hidden; border: 2px solid var(--border-color); height: 400px; position: relative;">
+                    <iframe width="100%" height="100%" allowfullscreen style="border-style:none;" src="https://cdn.pannellum.org/2.5/pannellum.htm#panorama=https://pannellum.org/images/bma-1.jpg&autoLoad=true&title=Restaurant%20Preview&author=The Grand Prajapat%20Hotels"></iframe>
+                </div>
+                <p style="text-align: center; margin-top: 15px; color: var(--text-secondary);">Interact with the viewer to explore our luxurious dining area.</p>
+            </div>
+
+            <!-- QR Menu -->
+            <div class="qr-container">
+                <h3 style="margin-bottom: 20px;">Scan to view Full Menu on your phone</h3>
+                <div id="qrcode"></div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 The Grand Prajapat. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script type="text/javascript">
+        // Google Translate Widget Init
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({pageLanguage: 'en', layout: google.translate.TranslateElement.InlineLayout.SIMPLE}, 'google_translate_element');
+        }
+
+        // QR Code Generation
+        new QRCode(document.getElementById("qrcode"), {
+            text: window.location.href,
+            width: 200,
+            height: 200
+        });
+
+        // AI Recommendation Logic
+        const suggestions = {
+            morning: ["Freshly brewed Cappuccino with a Butter Croissant 🥐☕", "Healthy Quinoa Salad Bowl 🥗", "South Indian Idli Dosa Platter 🇮🇳"],
+            afternoon: ["Authentic Gujarati Thali for a hearty lunch 🍛", "Classic Margherita Pizza with fresh basil 🍕", "Spicy Thai Green Curry with Jasmine Rice 🇹🇭"],
+            evening: ["Rich Punjabi Dal Makhani with Garlic Naan 🥘", "Exotic Hakka Noodles with Manchurian 🇨🇳", "Sizzling Fast Food Burger & Fries 🍔"],
+            night: ["Warm Chocolate Lava Cake for dessert 🍰", "Relaxing Chamomile Tea ☕", "Light and Healthy Caesar Salad 🥗"]
+        };
+
+        function generateRecommendation() {
+            const hour = new Date().getHours();
+            let timeOfDay = 'morning';
+            if (hour >= 12 && hour < 16) timeOfDay = 'afternoon';
+            else if (hour >= 16 && hour < 21) timeOfDay = 'evening';
+            else if (hour >= 21 || hour < 5) timeOfDay = 'night';
+
+            const options = suggestions[timeOfDay];
+            const randomPick = options[Math.floor(Math.random() * options.length)];
+            
+            document.getElementById('ai-suggestion').innerHTML = `<strong>Based on the time of day:</strong> We highly recommend trying our <em>${randomPick}</em>!`;
+        }
+
+        // Run once on load
+        generateRecommendation();
+    </script>
+    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>
+

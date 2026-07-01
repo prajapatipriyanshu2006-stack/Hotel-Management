@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Room | The Grand Prajapat</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .booking-form-container {
+            max-width: 600px;
+            margin: 120px auto 50px;
+            background: var(--bg-secondary);
+            padding: 40px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="logo">The Grand Prajapat</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="rooms.html">Rooms</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="booking.html" class="btn btn-primary active">Book Now</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="booking-form-container">
+            <h2 style="text-align: center; color: var(--accent-color); margin-bottom: 30px;">Reserve Your Stay</h2>
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label style="display:block; margin-bottom:8px; color: var(--text-secondary);">Full Name</label>
+                    <input type="text" id="name" class="form-control" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label style="display:block; margin-bottom:8px; color: var(--text-secondary);">Email Address</label>
+                    <input type="email" id="email" class="form-control" required placeholder="john@example.com">
+                </div>
+                <div class="form-group">
+                    <label style="display:block; margin-bottom:8px; color: var(--text-secondary);">Room Type</label>
+                    <select id="room_type" class="form-control" required>
+                        <option value="Royal Heritage Suite">Royal Heritage Suite</option>
+                        <option value="Lakeview Serenity Room">Lakeview Serenity Room</option>
+                        <option value="Maharaja Presidential Villa">Maharaja Presidential Villa</option>
+                    </select>
+                </div>
+                <div class="form-group" style="display:flex; gap: 20px;">
+                    <div style="flex:1;">
+                        <label style="display:block; margin-bottom:8px; color: var(--text-secondary);">Check-in Date</label>
+                        <input type="date" id="check_in" class="form-control" required>
+                    </div>
+                    <div style="flex:1;">
+                        <label style="display:block; margin-bottom:8px; color: var(--text-secondary);">Check-out Date</label>
+                        <input type="date" id="check_out" class="form-control" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 20px; font-size: 16px;">Confirm Booking</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">Booking successful!</div>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Set min date to today for date inputs
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('check_in').setAttribute('min', today);
+        document.getElementById('check_out').setAttribute('min', today);
+        
+        // Auto select room based on URL params
+        const urlParams = new URLSearchParams(window.location.search);
+        const roomParam = urlParams.get('room');
+        if(roomParam) {
+            const select = document.getElementById('room_type');
+            for(let i=0; i<select.options.length; i++) {
+                if(select.options[i].value.toLowerCase().includes(roomParam)) {
+                    select.selectedIndex = i;
+                    break;
+                }
+            }
+        }
+    </script>
+</body>
+</html>
+

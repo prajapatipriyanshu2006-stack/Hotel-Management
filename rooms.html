@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rooms & Suites | The Grand Prajapat</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="logo">The Grand Prajapat</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="rooms.html" class="active">Rooms</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="booking.html" class="btn btn-primary">Book Now</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero" style="height: 60vh; background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1524492412937-b28074a5d7da?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;">
+        <div class="container">
+            <div class="hero-content">
+                <h1 style="font-size: 48px;">Accommodations</h1>
+                <p>Discover your perfect sanctuary.</p>
+            </div>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <div class="grid">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Royal Heritage Suite" class="card-img">
+                    <div class="card-content">
+                        <h3 class="card-title">Royal Heritage Suite</h3>
+                        <p class="card-price">₹15,000 / night</p>
+                        <p style="color: var(--text-secondary); margin-bottom: 20px;">Step into the era of Kings with intricate Rajputana architecture and breathtaking palace views.</p>
+                        <a href="booking.html?room=heritage" class="btn">Book Now</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Lakeview Serenity Room" class="card-img">
+                    <div class="card-content">
+                        <h3 class="card-title">Lakeview Serenity Room</h3>
+                        <p class="card-price">₹22,000 / night</p>
+                        <p style="color: var(--text-secondary); margin-bottom: 20px;">Experience tranquil mornings overlooking the serene backwaters with our luxurious nature-inspired rooms.</p>
+                        <a href="booking.html?room=lakeview" class="btn">Book Now</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1582610116397-edb318620f90?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Maharaja Presidential Villa" class="card-img">
+                    <div class="card-content">
+                        <h3 class="card-title">Maharaja Presidential Villa</h3>
+                        <p class="card-price">₹50,000 / night</p>
+                        <p style="color: var(--text-secondary); margin-bottom: 20px;">The ultimate majestic experience with a private courtyard, plunge pool, and dedicated royal butler service.</p>
+                        <a href="booking.html?room=maharaja" class="btn">Book Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 360 Virtual Tour Section -->
+    <section class="section" style="background-color: var(--bg-secondary); border-top: 1px solid var(--border-color);">
+        <div class="container">
+            <h2 style="text-align: center; color: var(--accent-color); margin-bottom: 50px;">360° Hotel Room Experience</h2>
+            <div style="border-radius: 8px; overflow: hidden; border: 2px solid var(--border-color); height: 500px; position: relative;">
+                <iframe width="100%" height="100%" allowfullscreen style="border-style:none;" src="https://cdn.pannellum.org/2.5/pannellum.htm#panorama=https://pannellum.org/images/alma.jpg&autoLoad=true&title=Hotel%20Interior%20View&author=The%20Grand%20Prajapat"></iframe>
+            </div>
+            <div style="margin-top: 30px; display: flex; justify-content: center;">
+                <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Hotel Room Preview" style="width: 100%; max-width: 900px; border-radius: 8px; border: 2px solid var(--border-color);">
+            </div>
+            <p style="text-align: center; margin-top: 15px; color: var(--text-secondary); font-style: italic;">A luxurious preview of our curated Royal Suite interiors and signature hotel ambience.</p>
+            <p style="text-align: center; margin-top: 10px; color: var(--text-secondary);">Interact with the image above to explore our hotel room experience with an immersive 360° view.</p>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 The Grand Prajapat Management. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tourism Guide | The Grand Prajapat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div id="google_translate_element" style="position: absolute; top: 10px; right: 20px; z-index: 1001;"></div>
+
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="logo">The Grand Prajapat</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="rooms.html">Rooms</a></li>
+                <li><a href="menu.html">Restaurant</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="tourism.html" class="active">Tourism Guide</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="booking.html" class="btn btn-primary">Book Now</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero" style="height: 60vh; background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1599661559892-db0b9bfbf1e5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;">
+        <div class="container">
+            <div class="hero-content">
+                <h1 style="font-size: 48px;">Tourism Guide</h1>
+                <p>Discover the rich heritage surrounding our majestic location.</p>
+            </div>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <div style="display: flex; flex-wrap: wrap; gap: 40px; margin-bottom: 50px;">
+                <div style="flex: 1; min-width: 300px;">
+                    <img src="https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="City Palace" style="width: 100%; border-radius: 8px;">
+                </div>
+                <div style="flex: 1; min-width: 300px; display: flex; flex-direction: column; justify-content: center;">
+                    <h2 style="color: var(--accent-color); margin-bottom: 20px;">City Palace Tour</h2>
+                    <p style="color: var(--text-secondary); margin-bottom: 20px;">Just a 10-minute drive from The Grand Prajapat, the City Palace stands as a stunning piece of history. Built over nearly 400 years, this architectural marvel offers panoramic views of the entire city and its surrounding lakes.</p>
+                    <p style="color: var(--text-secondary);">Ask our concierge to arrange a private guided tour for you.</p>
+                </div>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 40px; margin-bottom: 50px; flex-direction: row-reverse;">
+                <div style="flex: 1; min-width: 300px;">
+                    <img src="https://images.unsplash.com/photo-1598324789736-4861f89564a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Lake Pichola" style="width: 100%; border-radius: 8px;">
+                </div>
+                <div style="flex: 1; min-width: 300px; display: flex; flex-direction: column; justify-content: center;">
+                    <h2 style="color: var(--accent-color); margin-bottom: 20px;">Sunset Boat Ride</h2>
+                    <p style="color: var(--text-secondary); margin-bottom: 20px;">Experience the serenity of the nearby lakes with an exclusive evening boat ride. Watch the sun dip below the horizon painting the sky in vibrant hues of orange and purple.</p>
+                    <p style="color: var(--text-secondary);">Available daily from 5 PM. Booking required in advance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 The Grand Prajapat. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+    <script>function googleTranslateElementInit() { new google.translate.TranslateElement({pageLanguage: 'en', layout: google.translate.TranslateElement.InlineLayout.SIMPLE}, 'google_translate_element'); }</script>
+</body>
+</html>
+
